@@ -184,6 +184,14 @@
     showMenu();
     window.addEventListener('resize', WS.render.layout);
     if (window.ResizeObserver) new ResizeObserver(WS.render.layout).observe(els.stage);
+    // 인앱 브라우저(인스타 등)는 주소창/툴바 때문에 로드 후 뷰포트가 바뀌어도 resize 가 안 올 수 있음 → 여러 시점에 다시 계산
+    var relayout = function () { WS.render.layout(); };
+    window.addEventListener('load', relayout);
+    window.addEventListener('orientationchange', function () { setTimeout(relayout, 150); });
+    window.addEventListener('pageshow', relayout);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', relayout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+    [120, 400, 1000, 2000].forEach(function (t) { setTimeout(relayout, t); });
     requestAnimationFrame(frame);
   }
 
