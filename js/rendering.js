@@ -64,6 +64,7 @@
       if (rows === 1) {                                                       // 한 줄이면 컵 바닥선을 플레이 첫 줄 바닥선과 같은 y 에 (메인 · 플레이 · 결과 높이 통일)
         var base = L.pitch * (C.bottleHeightOfPitch + C.topPadOfPitch + C.cupWidthOfPitch * c[3] / c[2]);
         yOff = Math.max(0, base - (unitsTop + kCupH) * p);
+        yOff = Math.min(yOff, Math.max(0, H - unitsH * p));                   // 낮은 화면: 컵이 미리보기 테두리 밖으로 나가지 않게 상한
       } else yOff = Math.max(0, (H - unitsH * p) / 2);
     } else {                                                                  // 플레이: 가로폭 고정, 줄 수만큼 세로로 길어짐 (최소 높이 = 메인 미리보기 프레임)
       var minH = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--preview-height')) || 0) - 2;
